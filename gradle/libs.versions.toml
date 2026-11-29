@@ -2,7 +2,7 @@
 # Toolchain
 agp = "9.5.3"
 kotlin = "2.4.21"
-ktfmt = "0.28.0"
+ktfmt = "0.29.0"
 play-publisher = "4.1.2"
 
 # The compose-preview render plugin (published to Maven Central from
