@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.4](https://github.com/yschimke/compose-preview-client/compare/v0.2.3...v0.2.4) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps:** update androidx-compose-remote to v1.0.0-alpha25 ([#72](https://github.com/yschimke/compose-preview-client/issues/72)) ([80c5813](https://github.com/yschimke/compose-preview-client/commit/80c5813e3910bcec4d15f95e44723292b19f3fe6))
+* **deps:** update dependency androidx.compose:compose-bom to v2026.12.00 ([#73](https://github.com/yschimke/compose-preview-client/issues/73)) ([65e16df](https://github.com/yschimke/compose-preview-client/commit/65e16df4b572bb21befbac76df40fd799eb3ae52))
+* **deps:** update kotlin to v2.5.0 ([#74](https://github.com/yschimke/compose-preview-client/issues/74)) ([f4e9277](https://github.com/yschimke/compose-preview-client/commit/f4e9277efffadc1a53c2630d94192dbe61aa2ab8))
+
 ## [0.2.3](https://github.com/yschimke/compose-preview-client/compare/v0.2.2...v0.2.3) (2026-12-01)
 
 
