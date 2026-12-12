@@ -21,9 +21,17 @@ jobs:
     steps:
       - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         id: rp
+        # A release PR merged while this runs leaves a duplicate PR and a failure;
+        # the guard below closes the one and passes the other.
+        continue-on-error: true
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+
+      - uses: yschimke/renovate-config/.github/actions/release-please-guard@main # zizmor: ignore[unpinned-uses]
+        if: ${{ !cancelled() }}
+        with:
+          outcome: ${{ steps.rp.outcome }}
 
   # Build + publish the mobile / wear apps when a release is created. Invoked via workflow_call
   # rather than relying on the tag push (a GITHUB_TOKEN-created tag doesn't trigger tag workflows).
