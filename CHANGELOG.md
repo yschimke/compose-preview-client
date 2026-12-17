@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.4](https://github.com/yschimke/compose-preview-client/compare/v0.2.3...v0.2.4) (2026-12-17)
+
+
+### Bug Fixes
+
+* **deps:** update androidx-compose-remote to v1.0.0-alpha25 ([#72](https://github.com/yschimke/compose-preview-client/issues/72)) ([80c5813](https://github.com/yschimke/compose-preview-client/commit/80c5813e3910bcec4d15f95e44723292b19f3fe6))
+* **deps:** update androidx-compose-remote to v1.0.0-alpha26 ([#87](https://github.com/yschimke/compose-preview-client/issues/87)) ([a076da8](https://github.com/yschimke/compose-preview-client/commit/a076da8e3d789d843533f5e7ab89201caa74f177))
+* **deps:** update dependency androidx.compose:compose-bom to v2026.12.00 ([#73](https://github.com/yschimke/compose-preview-client/issues/73)) ([65e16df](https://github.com/yschimke/compose-preview-client/commit/65e16df4b572bb21befbac76df40fd799eb3ae52))
+* **deps:** update kotlin to v2.5.0 ([#74](https://github.com/yschimke/compose-preview-client/issues/74)) ([f4e9277](https://github.com/yschimke/compose-preview-client/commit/f4e9277efffadc1a53c2630d94192dbe61aa2ab8))
+* **deps:** update ktor to v3.6.3 ([#89](https://github.com/yschimke/compose-preview-client/issues/89)) ([0f419f4](https://github.com/yschimke/compose-preview-client/commit/0f419f4af3f9bcfa4a092e679c7ec8ac334e2dd2))
+
 ## [0.2.3](https://github.com/yschimke/compose-preview-client/compare/v0.2.2...v0.2.3) (2026-12-01)
 
 
