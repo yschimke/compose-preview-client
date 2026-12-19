@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.5](https://github.com/yschimke/compose-preview-client/compare/v0.2.4...v0.2.5) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** update dependency androidx.activity:activity-compose to v1.13.1 ([#91](https://github.com/yschimke/compose-preview-client/issues/91)) ([7dabe34](https://github.com/yschimke/compose-preview-client/commit/7dabe340f9cabecdfe09d30ea7417a734417233f))
+
 ## [0.2.4](https://github.com/yschimke/compose-preview-client/compare/v0.2.3...v0.2.4) (2026-12-17)
 
 
