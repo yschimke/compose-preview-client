@@ -22,6 +22,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
+        with:
+          coo-maven-url: ${{ vars.COO_MAVEN_URL }}
+          coo-maven-user: ${{ vars.COO_MAVEN_USER }}
+          coo-maven-token: ${{ secrets.COO_MAVEN_TOKEN }}
       - name: Verify installed formatting hook
         run: bash tests/git-hooks-test.sh
       - name: ktfmt
@@ -38,6 +42,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
+        with:
+          coo-maven-url: ${{ vars.COO_MAVEN_URL }}
+          coo-maven-user: ${{ vars.COO_MAVEN_USER }}
+          coo-maven-token: ${{ secrets.COO_MAVEN_TOKEN }}
       # No explicit `sdkmanager` platform install: the hosted runner ships a base
       # Android SDK and AGP auto-downloads any missing platform/build-tools it needs
       # (including the `compileSdk 37` preview `:wear` targets — `platforms;android-37`
