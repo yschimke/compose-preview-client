@@ -100,6 +100,5 @@ dependencies {
   implementation(libs.wear.tooling.preview)
   debugImplementation("androidx.compose.ui:ui-tooling")
 
-  testImplementation(libs.junit)
   testImplementation(libs.truth)
 }

@@ -1,6 +1,7 @@
 package ee.schimke.composeai.clients.preview
 
 import com.google.common.truth.Truth.assertThat
+import de.infix.testBalloon.framework.core.testSuite
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -11,12 +12,9 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
-import org.junit.Test
 
-class RemoteDocumentSourceTest {
-
-  @Test
-  fun conditionalFetchSendsValidatorsAndReportsOnlyChanges() =
+val RemoteDocumentSourceTest by testSuite {
+  test("conditional fetch sends validators and reports only changes") {
     runBlocking<Unit> {
       val seen = mutableListOf<String?>()
       var body = byteArrayOf(1)
@@ -44,9 +42,9 @@ class RemoteDocumentSourceTest {
       assertThat(second.bytes).isEqualTo(byteArrayOf(2))
       assertThat(seen).containsExactly(null, "\"v1\"", "\"v1\"").inOrder()
     }
+  }
 
-  @Test
-  fun sameBytesWithoutValidatorsAreUnchanged() =
+  test("same bytes without validators are unchanged") {
     runBlocking<Unit> {
       val engine = MockEngine { respond(byteArrayOf(7)) }
       val source =
@@ -54,9 +52,9 @@ class RemoteDocumentSourceTest {
       assertThat(source.fetch()).isInstanceOf(RemoteDocumentSource.Result.Changed::class.java)
       assertThat(source.fetch()).isEqualTo(RemoteDocumentSource.Result.Unchanged)
     }
+  }
 
-  @Test
-  fun watchReportsFailuresAndKeepsPolling() =
+  test("watch reports failures and keeps polling") {
     runBlocking<Unit> {
       var calls = 0
       val engine = MockEngine {
@@ -72,4 +70,5 @@ class RemoteDocumentSourceTest {
       assertThat((results[2] as RemoteDocumentSource.Result.Changed).bytes)
         .isEqualTo(byteArrayOf(3))
     }
+  }
 }
