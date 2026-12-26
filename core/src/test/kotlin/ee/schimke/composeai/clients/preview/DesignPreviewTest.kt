@@ -32,37 +32,37 @@ import kotlinx.serialization.json.jsonPrimitive
 
 val DesignPreviewTest by testSuite {
   testFixture {
-      object {
-        val server = ServerAddress("ui.example", 443, true)
+    object {
+      val server = ServerAddress("ui.example", 443, true)
 
-        val link = PreviewLink.Design(server, "d1", token = "tok")
+      val link = PreviewLink.Design(server, "d1", token = "tok")
 
-        val phone = DeviceProfile(1080, 2400, 2.625f, fontScale = 1.15f, dark = true)
+      val phone = DeviceProfile(1080, 2400, 2.625f, fontScale = 1.15f, dark = true)
 
-        val requests = mutableListOf<HttpRequestData>()
+      val requests = mutableListOf<HttpRequestData>()
 
-        val bodies = mutableListOf<String>()
+      val bodies = mutableListOf<String>()
 
-        fun preview(
-          updates: (() -> kotlinx.coroutines.flow.Flow<String>)? = null,
-          handler: suspend MockRequestHandleScope.(HttpRequestData) -> HttpResponseData,
-        ): DesignPreview {
-          val engine = MockEngine { request ->
-            requests += request
-            bodies += String(request.body.toByteArray())
-            handler(request)
-          }
-          val api = UiBuilderApi(server, "tok", HttpClient(engine) { expectSuccess = false })
-          return DesignPreview(
-            DesignPreview.Source.Hosted(link),
-            api,
-            updates,
-            1.milliseconds,
-            1.milliseconds,
-          )
+      fun preview(
+        updates: (() -> kotlinx.coroutines.flow.Flow<String>)? = null,
+        handler: suspend MockRequestHandleScope.(HttpRequestData) -> HttpResponseData,
+      ): DesignPreview {
+        val engine = MockEngine { request ->
+          requests += request
+          bodies += String(request.body.toByteArray())
+          handler(request)
         }
+        val api = UiBuilderApi(server, "tok", HttpClient(engine) { expectSuccess = false })
+        return DesignPreview(
+          DesignPreview.Source.Hosted(link),
+          api,
+          updates,
+          1.milliseconds,
+          1.milliseconds,
+        )
       }
     }
+  }
     .asContextForEach {
       test("compiles the design for this device") {
         runBlocking<Unit> {

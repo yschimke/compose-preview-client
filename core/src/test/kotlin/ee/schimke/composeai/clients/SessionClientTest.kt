@@ -6,10 +6,10 @@ import java.util.Base64
 
 val SessionClientTest by testSuite {
   testFixture {
-      object {
-        val link = SessionLink("host", 7341, "tok", SessionTarget.Preview("Foo"))
-      }
+    object {
+      val link = SessionLink("host", 7341, "tok", SessionTarget.Preview("Foo"))
     }
+  }
     .asContextForEach {
       test("connect dials the links web socket url and goes connecting") {
         val t = FakeTransport()
