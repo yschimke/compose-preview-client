@@ -107,6 +107,5 @@ dependencies {
   implementation(libs.activity.compose)
   debugImplementation("androidx.compose.ui:ui-tooling")
 
-  testImplementation(libs.junit)
   testImplementation(libs.truth)
 }

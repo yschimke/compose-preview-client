@@ -7,6 +7,7 @@ plugins {
   id("composeai.android-conventions")
   alias(libs.plugins.android.library)
   alias(libs.plugins.compose.compiler)
+  alias(libs.plugins.testballoon)
 }
 
 android {
@@ -29,6 +30,14 @@ dependencies {
   implementation(libs.remote.player.core)
   implementation(libs.remote.player.view)
 
+  testImplementation(platform(libs.junit.bom))
+  testImplementation(kotlin("test"))
+  testImplementation(libs.testballoon.framework.core)
+  // TestBalloon runs its suites through JUnit 4 on Android; without these they are left out
+  // silently.
   testImplementation(libs.junit)
+  testRuntimeOnly(libs.junit.vintage.engine)
   testImplementation(libs.truth)
 }
+
+tasks.withType<Test>().configureEach { useJUnitPlatform() }

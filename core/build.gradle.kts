@@ -11,6 +11,7 @@ plugins {
   id("composeai.base-conventions")
   alias(libs.plugins.kotlin.jvm)
   alias(libs.plugins.kotlin.serialization)
+  alias(libs.plugins.testballoon)
 }
 
 dependencies {
@@ -30,10 +31,14 @@ dependencies {
   api(libs.ktor.client.okhttp)
   api(libs.ktor.client.websockets)
 
-  testImplementation(libs.junit)
+  testImplementation(platform(libs.junit.bom))
+  testImplementation(kotlin("test"))
+  testImplementation(libs.testballoon.framework.core)
   testImplementation(libs.truth)
   testImplementation(libs.kotlinx.coroutines.core)
   testImplementation(libs.kotlinx.coroutines.test)
   // The UI-builder and `.rc` clients are exercised against Ktor's in-memory engine.
   testImplementation(libs.ktor.client.mock)
 }
+
+tasks.withType<Test>().configureEach { useJUnitPlatform() }

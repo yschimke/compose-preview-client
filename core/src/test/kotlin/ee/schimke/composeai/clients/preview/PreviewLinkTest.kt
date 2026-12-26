@@ -1,14 +1,12 @@
 package ee.schimke.composeai.clients.preview
 
 import com.google.common.truth.Truth.assertThat
+import de.infix.testBalloon.framework.core.testSuite
 import ee.schimke.composeai.clients.SessionLink
 import ee.schimke.composeai.clients.SessionTarget
-import org.junit.Test
 
-class PreviewLinkTest {
-
-  @Test
-  fun editorPermalinkIsADesign() {
+val PreviewLinkTest by testSuite {
+  test("editor permalink is a design") {
     val link = PreviewLink.parse("https://ui.coo.ee/ui-builder/cheeky-raccoon")
     assertThat(link)
       .isEqualTo(PreviewLink.Design(ServerAddress("ui.coo.ee", 443, true), "cheeky-raccoon"))
@@ -16,8 +14,7 @@ class PreviewLinkTest {
       .isEqualTo("https://ui.coo.ee/ui-builder/cheeky-raccoon")
   }
 
-  @Test
-  fun catalogScopedEditorLinkKeepsTokenAndRevision() {
+  test("catalog scoped editor link keeps token and revision") {
     val link =
       PreviewLink.parse(
         "http://10.0.0.2:8723/ui-builder/m3-catalog/home%20screen?token=t&revision=4",
@@ -26,22 +23,19 @@ class PreviewLinkTest {
       .isEqualTo(PreviewLink.Design(ServerAddress("10.0.0.2", 8723, false), "home screen", "t", 4))
   }
 
-  @Test
-  fun anyDesignApiRouteIsTheDesignSoItKeepsFollowingEdits() {
+  test("any design api route is the design so it keeps following edits") {
     val link = PreviewLink.parse("https://h/api/ui-builder/v1/designs/d1/export.rc?token=t")
     assertThat(link).isEqualTo(PreviewLink.Design(ServerAddress("h", 443, true), "d1", "t"))
   }
 
-  @Test
-  fun customDesignScheme() {
+  test("custom design scheme") {
     val link = PreviewLink.parse("composeai://design?host=h&id=d&token=t&secure=true")
     assertThat(link).isEqualTo(PreviewLink.Design(ServerAddress("h", 443, true), "d", "t"))
     assertThat(PreviewLink.parse("composeai://design?host=h&id=d"))
       .isEqualTo(PreviewLink.Design(ServerAddress("h", SessionLink.DEFAULT_PORT, false), "d"))
   }
 
-  @Test
-  fun servedRcIsARemoteDocument() {
+  test("served rc is a remote document") {
     val link = PreviewLink.parse("https://preview.coo.ee/m3/render/Button.rc?token=t")
     assertThat(link)
       .isEqualTo(
@@ -50,28 +44,24 @@ class PreviewLinkTest {
     assertThat(link!!.label).isEqualTo("Button.rc")
   }
 
-  @Test
-  fun customRcScheme() {
+  test("custom rc scheme") {
     assertThat(PreviewLink.parse("composeai://rc?src=https%3A%2F%2Fcdn%2Fcard.rc"))
       .isEqualTo(PreviewLink.RemoteDocument("https://cdn/card.rc"))
   }
 
-  @Test
-  fun localFilesAreLocalDocuments() {
+  test("local files are local documents") {
     assertThat(PreviewLink.parse("content://downloads/42"))
       .isEqualTo(PreviewLink.LocalDocument("content://downloads/42"))
   }
 
-  @Test
-  fun sessionLinksStillStream() {
+  test("session links still stream") {
     val link = PreviewLink.parse("composeai://session?host=h&preview=p&token=t")
     assertThat(link).isInstanceOf(PreviewLink.Stream::class.java)
     assertThat(PreviewLink.parse("ws://h:7341/ws/Foo?token=t"))
       .isEqualTo(PreviewLink.Stream(SessionLink("h", 7341, "t", SessionTarget.Preview("Foo"))))
   }
 
-  @Test
-  fun catalogViewerAndRenderLinksAreCatalogPreviews() {
+  test("catalog viewer and render links are catalog previews") {
     val server = ServerAddress("preview.coo.ee", 443, true)
     val viewer =
       PreviewLink.parse(
@@ -104,8 +94,7 @@ class PreviewLinkTest {
       .isEqualTo(PreviewLink.CatalogPreview(ServerAddress("h", 7341, false), null, "Foo"))
   }
 
-  @Test
-  fun uploadedDocumentsPlayFromRaw() {
+  test("uploaded documents play from raw") {
     val link = PreviewLink.parse("https://preview.coo.ee/d/AbC123") as PreviewLink.RemoteDocument
     assertThat(link.url).isEqualTo("https://preview.coo.ee/d/AbC123/raw")
     assertThat(link.label).isEqualTo("AbC123")
@@ -113,30 +102,26 @@ class PreviewLinkTest {
     assertThat(PreviewLink.parse("https://preview.coo.ee/d/AbC123/render.png")).isNull()
   }
 
-  @Test
-  fun garbageIsNull() {
+  test("garbage is null") {
     assertThat(PreviewLink.parse("")).isNull()
     assertThat(PreviewLink.parse("ftp://h/a.rc")).isNull()
     assertThat(PreviewLink.parse("https://h/somewhere")).isNull()
     assertThat(PreviewLink.parse("https://h/ui-builder/")).isNull()
   }
 
-  @Test
-  fun sessionScopedStreamUrlRoundTrips() {
+  test("session scoped stream url round trips") {
     val link = SessionLink("h", 443, "t", SessionTarget.Preview("p", "native-1"), secure = true)
     assertThat(link.webSocketUrl()).isEqualTo("wss://h:443/native-1/ws/p?token=t")
     assertThat(SessionLink.parse(link.webSocketUrl())).isEqualTo(link)
     assertThat(SessionLink.parse(link.toUri())).isEqualTo(link)
   }
 
-  @Test
-  fun tokenlessStreamOmitsTheQuery() {
+  test("tokenless stream omits the query") {
     val link = SessionLink("h", 80, "", SessionTarget.Preview("p", "s"))
     assertThat(link.webSocketUrl()).isEqualTo("ws://h:80/s/ws/p")
   }
 
-  @Test
-  fun deviceProfileOverridesAndEnvironment() {
+  test("device profile overrides and environment") {
     val device =
       DeviceProfile(1080, 2400, 2.625f, fontScale = 1.3f, dark = true, localeTag = "de-DE")
     assertThat(device.widthDp).isEqualTo(411)

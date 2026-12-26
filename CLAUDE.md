@@ -25,6 +25,9 @@ that repo's house conventions:
 - Kotlin is formatted with **ktfmt (googleStyle)** — `./gradlew ktfmtFormatAll`.
   The `pre-commit` hook gates this.
 - `:core` is pure-JVM and unit-tested headlessly (`./gradlew :core:test`).
+- Tests are [TestBalloon](https://github.com/infix-de/testBalloon) suites (`val FooTest by testSuite { … }`)
+  on the JUnit 6 platform; register each case of a loop as its own `test("…")`. A `--tests` filter
+  needs a wildcard on both sides: `--tests '*FooTest*'`.
 - `:mobile` / `:wear` need an Android SDK to assemble/lint.
 
 ## The wire contract

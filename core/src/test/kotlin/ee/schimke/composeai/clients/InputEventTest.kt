@@ -1,12 +1,10 @@
 package ee.schimke.composeai.clients
 
 import com.google.common.truth.Truth.assertThat
-import org.junit.Test
+import de.infix.testBalloon.framework.core.testSuite
 
-class InputEventTest {
-
-  @Test
-  fun kindWireSpellingsMatchTheDaemonContract() {
+val InputEventTest by testSuite {
+  test("kind wire spellings match the daemon contract") {
     assertThat(InputEvent.Kind.values().map { it.wire })
       .containsExactly(
         "click",
@@ -20,16 +18,14 @@ class InputEventTest {
       .inOrder()
   }
 
-  @Test
-  fun scalePointerWithNoLetterboxIsADirectScale() {
+  test("scale pointer with no letterbox is a direct scale") {
     // A 100x200 frame shown in a 200x400 box: uniform 2x scale, no offset.
     val (x, y) = InputEvent.scalePointer(50f, 100f, 200f, 400f, 100, 200)
     assertThat(x).isEqualTo(25)
     assertThat(y).isEqualTo(50)
   }
 
-  @Test
-  fun scalePointerAccountsForLetterboxOffset() {
+  test("scale pointer accounts for letterbox offset") {
     // A square 100x100 frame in a wide 400x200 box fits to height (scale 2), drawn 200 wide and
     // centred → 100px bars on each side. A tap at the left bar edge maps to frame x=0.
     val (x, y) = InputEvent.scalePointer(100f, 0f, 400f, 200f, 100, 100)
@@ -41,15 +37,13 @@ class InputEventTest {
     assertThat(cy).isEqualTo(50)
   }
 
-  @Test
-  fun scalePointerClampsIntoFrameBounds() {
+  test("scale pointer clamps into frame bounds") {
     val (x, y) = InputEvent.scalePointer(10_000f, 10_000f, 200f, 400f, 100, 200)
     assertThat(x).isEqualTo(99)
     assertThat(y).isEqualTo(199)
   }
 
-  @Test
-  fun scalePointerIsSafeOnDegenerateInputs() {
+  test("scale pointer is safe on degenerate inputs") {
     assertThat(InputEvent.scalePointer(5f, 5f, 0f, 0f, 0, 0)).isEqualTo(0 to 0)
   }
 }
